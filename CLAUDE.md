@@ -1,0 +1,115 @@
+# PeachPAROLE
+
+Gioco di parole cooperativo: si indovina una parola italiana di 5 o 6 lettere in
+sei righe. In due si scrive una riga a testa sulla stessa griglia, da due
+telefoni; si può giocare anche da soli. Lo stile è ispirato a PeachUNO
+(`../Peachuno`), da cui viene anche il modo in cui i telefoni si parlano, ma è un
+gioco e un repository a sé.
+
+Sito statico, nessun backend, nessun account.
+
+## Regola numero uno
+
+**`index.html` resta un unico file autosufficiente**: HTML, CSS, JavaScript,
+dizionario e immagini stanno lì dentro. Niente bundler, niente file esterni; le
+uniche risorse esterne sono i font di Google, con ripiego di sistema.
+
+## Struttura
+
+```
+index.html              il gioco: unico file da pubblicare
+words/raw/              elenchi scaricati, MAI modificati (fonti e licenze in SOURCES.md)
+words/extra.txt         parole vere che mancano negli elenchi: si aggiungono qui a mano
+words/banned.txt        parole valide come tentativo ma mai scelte come segrete
+words/dict5|6.txt       tentativi accettati (rigenerabili)
+words/sol5|6.txt        parole segrete possibili (rigenerabili)
+assets/cards-src/       le otto carte di PeachUNO da cui si ritagliano i gatti
+assets/cats/            i ritagli tondi, piu' provino.png per controllarli
+tools/build_words.py    words/raw + extra + banned -> dict e sol
+tools/cut_cats.py       assets/cards-src -> assets/cats
+tools/build.py          mette parole e gatti dentro index.html
+tools/test_words.py     controlli sugli elenchi
+tools/test_game.js      regole e partite intere fra telefoni finti (solo Node)
+```
+
+Dopo aver toccato parole o gatti:
+
+```
+python tools/build_words.py && python tools/test_words.py
+python tools/cut_cats.py          # e guarda assets/cats/provino.png
+python tools/build.py
+node tools/test_game.js
+```
+
+`build.py` riscrive solo le due righe `const WORDS_RAW` e `const CATS_RAW`.
+Serve Pillow per `cut_cats.py` e `build.py`.
+
+## Le parole
+
+Misurato il 19 dicembre 2026: dizionario 8654 parole da 5 lettere e 19004 da 6;
+parole segrete 773 e 882.
+
+- Dizionario = unione di quattro elenchi di `napolux/paroleitaliane` piu'
+  `extra.txt`, tenendo solo le parole fatte di `a-z` (niente accenti).
+- **Quegli elenchi hanno dei buchi**: mancavano "mondo", "sotto", "lavoro" e molte
+  parole comuni in -o. `extra.txt` contiene quelle trovate rileggendo a mano le
+  20 000 parole piu' frequenti; altre mancheranno. Quando il gioco rifiuta una
+  parola giusta, si aggiunge li'.
+- Parole segrete = parole del dizionario fra le prime 7000 (`TOP` in
+  `build_words.py`) di `it_50k.txt`, meno `lista_badwords.txt`, meno `banned.txt`.
+  `banned.txt` e' una rilettura a mano: nomi propri, parole straniere, forme col
+  pronome attaccato ("dammi"), preposizioni articolate, imperfetti, congiuntivi e
+  condizionali, parole sgradevoli. E' un giudizio, non una regola: si corregge.
+- Licenze: `paroleitaliane` e' MIT; `it_50k.txt` (hermitdave/FrequencyWords) e'
+  CC BY-SA 4.0 secondo il README del suo repository, quindi gli elenchi `sol*`
+  che ne derivano vanno ridistribuiti citando la fonte e con la stessa licenza.
+
+## Le regole, e le scelte da confermare con Andrea
+
+- Sei righe; in due si alternano. Nella prima partita comincia chi e' entrata col
+  codice, poi ci si alterna a ogni partita.
+- Verde (quadrato) = posto giusto, arancione (tondo) = c'e' ma altrove. La forma
+  diversa serve a chi non distingue bene i colori.
+- La riga che l'altra sta scrivendo non si vede finche' non la invia.
+- **Ancora** riporta nella lobby, dove si possono cambiare le opzioni.
+- **Parola del giorno**: ricavata dalla data italiana con un calcolo fisso
+  (`dailyWord`), una per lunghezza. Chi l'ha gia' giocata ha `done` nella lobby e
+  la partita non parte. Dipende dall'elenco `sol*`: **cambiare le parole segrete
+  cambia le parole del giorno**, e due telefoni con versioni diverse da soli
+  vedrebbero parole diverse (in due no, perche' la parola viaggia nello stato).
+- **Turno a tempo**: nello stato non c'e' nessuna scadenza. Ogni telefono conta da
+  quando ha visto cambiare `S.n`; brucia la riga il telefono di chi e' di turno,
+  l'altro sei secondi dopo. `burn(s, n)` vale solo per quel turno, cosi' non si
+  bruciano due righe. Ricaricare la pagina fa ripartire il conto: e' un limite
+  noto.
+- **Statistiche** e parola del giorno stanno solo in `localStorage`, separate per
+  "da soli" e "in due". Uscire da una parola del giorno a meta' non la segna come
+  giocata.
+- La parola segreta viaggia nello stato: con gli strumenti del browser si legge.
+
+## Lo stato
+
+```js
+S = { gid, code, v, ts, by, status:'lobby'|'playing'|'over', mode:'solo'|'duo',
+      players:[{id, name, cat:'peachu'|'gomu', done?}],
+      opts:{len, hard, timer, daily}, daily, word,
+      rows:[{by, w}],          // w === '' e' una riga bruciata dal tempo
+      turn, starter, n, result, past }
+```
+
+I colori non stanno nello stato: si ricalcolano con `score(riga, parola)`.
+Ogni modifica passa da `commit(fn)`; se `fn` ritorna `false` non parte niente.
+La chat viaggia in messaggi a parte (`{gid, chat:1, ...}`), non dentro `S`.
+Collegamento, battito e relay sono quelli di PeachBOOM: i perche' stanno nel
+`CLAUDE.md` di PeachUNO. Topic `peachparole-<codice>`, chiavi `parole_*`.
+
+## Pubblicare
+
+Non e' ancora pubblicato. E' fatto per GitHub Pages come PeachUNO: basterebbe un
+repository con Pages acceso sul ramo principale. **`const VERSION` va cambiata a
+ogni pubblicazione**; il tasto "Aggiorna il gioco" scavalca la cache.
+
+## Convenzioni
+
+Interfaccia e commenti in italiano, dando del tu; l'altra giocatrice e' "lei".
+Nessun nome, colore o disegno preso da giochi esistenti.
