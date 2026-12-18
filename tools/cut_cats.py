@@ -18,7 +18,6 @@ K = 3            # si lavora sulla carta ingrandita 3 volte: i bordi ritoccati v
 CATS = {
     'peachu':    ('rev_blue', 149, 232, 138),
     'gomu':      ('rev_red', 149, 232, 138),
-    'insieme':   ('n5_red', 149, 232, 140),
     'vittoria':  ('n8_red', 149, 232, 142),
     'sconfitta': ('draw4_c', 138, 285, 100),
     'attesa':    ('n9_blue', 149, 232, 140),
@@ -107,14 +106,33 @@ def cut(card, cx, cy, r):
     return im
 
 
+# Immagini date da Andrea, gia' senza cornice: si allarga solo un po' lo sfondo
+# (del suo stesso colore) perche' il cerchio non tagli le orecchie.
+PHOTOS = {'insieme': ('insieme.png', 0.10)}
+
+
+def cut_photo(name, margin):
+    im = Image.open(os.path.join(ROOT, 'assets', 'src', name)).convert('RGB')
+    side = max(im.size)
+    pad = int(side * margin)
+    canvas = Image.new('RGB', (side + 2 * pad, side + 2 * pad), im.getpixel((4, 4)))
+    canvas.paste(im, (pad + (side - im.width) // 2, pad + (side - im.height) // 2))
+    out = canvas.resize((SIZE, SIZE), Image.LANCZOS).convert('RGBA')
+    mask = Image.new('L', (SIZE * 4, SIZE * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, SIZE * 4 - 1, SIZE * 4 - 1), fill=255)
+    out.putalpha(mask.resize((SIZE, SIZE), Image.LANCZOS))
+    return out
+
+
 def main():
-    sheet = Image.new('RGB', (10 + (SIZE + 10) * len(CATS), SIZE + 20), (59, 46, 79))
-    for i, (name, spec) in enumerate(CATS.items()):
-        im = cut(*spec)
+    todo = [(n, lambda s=s: cut(*s)) for n, s in CATS.items()] + [(n, lambda s=s: cut_photo(*s)) for n, s in PHOTOS.items()]
+    sheet = Image.new('RGB', (10 + (SIZE + 10) * len(todo), SIZE + 20), (59, 46, 79))
+    for i, (name, make) in enumerate(todo):
+        im = make()
         im.save(os.path.join(OUT, name + '.png'))
         sheet.paste(im, (10 + i * (SIZE + 10), 10), im)
     sheet.save(os.path.join(OUT, 'provino.png'))
-    print('gatti:', ' '.join(CATS))
+    print('gatti:', ' '.join(n for n, _ in todo))
 
 
 if __name__ == '__main__':

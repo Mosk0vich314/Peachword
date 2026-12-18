@@ -24,6 +24,7 @@ words/banned.txt        parole valide come tentativo ma mai scelte come segrete
 words/dict5|6.txt       tentativi accettati (rigenerabili)
 words/sol5|6.txt        parole segrete possibili (rigenerabili)
 assets/cards-src/       le otto carte di PeachUNO da cui si ritagliano i gatti
+assets/src/             immagini date da Andrea, gia' senza cornice (insieme.png: i due gatti coi joystick)
 assets/cats/            i ritagli tondi, piu' provino.png per controllarli
 tools/build_words.py    words/raw + extra + banned -> dict e sol
 tools/cut_cats.py       assets/cards-src -> assets/cats
