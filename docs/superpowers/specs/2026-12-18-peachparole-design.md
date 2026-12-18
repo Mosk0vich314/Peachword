@@ -73,9 +73,39 @@ PeachBOOM il modo in cui i due telefoni si parlano (relay ntfy pubblici).
   rivincita, e partite intere fra due telefoni finti tenuti allineati.
 - Un `CLAUDE.md` con le note del progetto.
 
+## Modi di gioco e aggiunte
+
+Chieste da Andrea il 2026-12-18; i dettagli qui sotto sono proposte di Claude.
+
+- **Da soli.** Dalla schermata iniziale si può giocare senza collegarsi a
+  nessuno: stessa griglia, sei righe tutte tue.
+- **Parola del giorno.** Ogni giorno una parola da 5 e una da 6, uguali per
+  tutti: si ricavano dalla data (ora italiana) con un calcolo fisso, quindi i
+  due telefoni le trovano identiche senza parlarsi. Si gioca da soli o in due,
+  una volta sola al giorno per lunghezza; riaprendola si rivede la griglia
+  finita. Le partite libere restano illimitate.
+- **Statistiche.** Sul telefono, in `localStorage`: partite giocate, vinte,
+  serie di vittorie in corso e migliore, e in quante righe si è indovinato.
+  Tenute separate per "da soli" e "in due". Si vedono a fine partita e dal menu.
+- **Chat.** Solo in due, copiata da PeachUNO: i messaggi viaggiano a parte, non
+  dentro lo stato della partita.
+- **Turno a tempo** (opzione, spenta in partenza): 60 o 90 secondi per riga. Se
+  scadono la riga è persa, resta vuota, e tocca all'altro. Nello stato non c'è
+  nessuna scadenza: ogni telefono conta da quando ha visto cominciare il turno,
+  e la riga la brucia il telefono di chi doveva giocare (se è spento, l'altro
+  qualche secondo dopo), come la finestra del NO! in PeachBOOM.
+- **Modalità difficile** (opzione): ogni nuovo tentativo deve tenere le lettere
+  verdi al loro posto e contenere quelle arancioni già scoperte.
+
+Le opzioni si scelgono nella schermata iniziale e vivono in `S.opts`; lo stato
+guadagna `mode` (`'solo'|'duo'`), `daily` (la data, o `null`) e `opts`.
+I test coprono anche: parola del giorno uguale sui due telefoni, riga bruciata
+dal tempo una volta sola, rifiuto in modalità difficile, conteggio delle
+statistiche, chat consegnata una volta sola.
+
 ## Fuori dal progetto
 
-Parola del giorno, statistiche, chat, timer, modalità difficile, gioco da soli.
+Classifiche in rete, account, più di due giocatori, suoni.
 
 ## Da decidere costruendo
 
