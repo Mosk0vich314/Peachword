@@ -117,3 +117,9 @@ ogni pubblicazione**; il tasto "Aggiorna il gioco" scavalca la cache.
 
 Interfaccia e commenti in italiano, dando del tu; l'altra giocatrice e' "lei".
 Nessun nome, colore o disegno preso da giochi esistenti.
+
+Palette (scelta da Andrea il 19 dicembre 2026): pastello sul giallo ocra, fondo
+chiaro `--bg1`/`--bg2`, testo marrone `--ink`, pulsanti ocra `--accent`. Le
+lettere "altrove" sono corallo (`--near`), non arancione, perche' sull'ocra
+l'arancione non si staccava. `color-scheme: only light` impedisce al browser
+di scurire la pagina da solo (Brave lo faceva, e anneriva campi e pulsanti).

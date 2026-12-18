@@ -3,8 +3,8 @@
 Riscrive due righe dello script, WORDS_RAW e CATS_RAW, e nient'altro.
 - le parole vengono da words/dict5.txt, dict6.txt, sol5.txt, sol6.txt
   (li scrive build_words.py), concatenate senza separatori;
-- i gatti da assets/cats/*.png (li scrive cut_cats.py), ridotti a 160 px e
-  salvati come WebP in base64.
+- i gatti da assets/cats/*.png (li scrive cut_cats.py), salvati come WebP in base64 alla loro
+  misura (280 px): rimpicciolirli li faceva vedere sgranati sui telefoni.
 """
 import base64, io, os, re, sys
 from PIL import Image
@@ -20,9 +20,9 @@ def words(name):
 
 
 def cat(name):
-    im = Image.open(os.path.join(ROOT, 'assets', 'cats', name + '.png')).convert('RGBA').resize((160, 160), Image.LANCZOS)
+    im = Image.open(os.path.join(ROOT, 'assets', 'cats', name + '.png')).convert('RGBA')
     buf = io.BytesIO()
-    im.save(buf, 'WEBP', quality=86)
+    im.save(buf, 'WEBP', quality=90)
     return base64.b64encode(buf.getvalue()).decode('ascii')
 
 
