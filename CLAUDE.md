@@ -47,7 +47,7 @@ Serve Pillow per `cut_cats.py` e `build.py`.
 ## Le parole
 
 Misurato il 19 dicembre 2026: dizionario 8654 parole da 5 lettere e 19004 da 6;
-parole segrete 773 e 882.
+parole segrete 652 e 757.
 
 - Dizionario = unione di quattro elenchi di `napolux/paroleitaliane` piu'
   `extra.txt`, tenendo solo le parole fatte di `a-z` (niente accenti).
@@ -58,8 +58,9 @@ parole segrete 773 e 882.
 - Parole segrete = parole del dizionario fra le prime 7000 (`TOP` in
   `build_words.py`) di `it_50k.txt`, meno `lista_badwords.txt`, meno `banned.txt`.
   `banned.txt` e' una rilettura a mano: nomi propri, parole straniere, forme col
-  pronome attaccato ("dammi"), preposizioni articolate, imperfetti, congiuntivi e
-  condizionali, parole sgradevoli. E' un giudizio, non una regola: si corregge.
+  pronome attaccato ("dammi"), preposizioni articolate, verbi coniugati e gerundi
+  ("dando": Andrea non l'ha riconosciuta come parola da indovinare; restano
+  infiniti, participi e le forme che sono anche nomi), parole sgradevoli. E' un giudizio, non una regola: si corregge.
 - Licenze: `paroleitaliane` e' MIT; `it_50k.txt` (hermitdave/FrequencyWords) e'
   CC BY-SA 4.0 secondo il README del suo repository, quindi gli elenchi `sol*`
   che ne derivano vanno ridistribuiti citando la fonte e con la stessa licenza.

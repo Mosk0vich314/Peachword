@@ -21,7 +21,7 @@ def main():
     banned = set(load(os.path.join(W, 'banned.txt')))
     must_dict = {5: ['mondo', 'sotto', 'gatto', 'amore', 'penso'], 6: ['lavoro', 'figlio', 'parole', 'grazie', 'mangio']}
     must_sol = {5: ['mondo'], 6: ['lavoro']}
-    never_sol = {5: ['night', 'sofia', 'farci'], 6: ['george', 'online', 'usarlo']}
+    never_sol = {5: ['night', 'sofia', 'farci', 'dando'], 6: ['george', 'online', 'usarlo', 'stando']}
     for n in (5, 6):
         try:
             d = load(os.path.join(W, 'dict%d.txt' % n))
