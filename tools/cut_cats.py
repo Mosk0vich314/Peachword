@@ -1,7 +1,9 @@
 """Ritaglia i gatti tondi dalle carte sorgente.  python tools/cut_cats.py
 
 Legge assets/cards-src/ (carte 298x464 copiate da PeachUNO) e scrive
-assets/cats/<nome>.png, 280x280 (la misura del ritaglio: di piu' la carta non ne ha) con trasparenza fuori dal cerchio, piu' un
+assets/cats/<nome>.png, 420x420. Le carte sono piccole (298x464, e i fogli
+originali non hanno di piu'): il ritaglio copre circa 280 pixel, quindi qui lo
+si ingrandisce con cura invece di lasciarlo fare al telefono con trasparenza fuori dal cerchio, piu' un
 provino da guardare. Ogni voce e' (carta, centro x, centro y, raggio): il
 raggio va tenuto stretto abbastanza da lasciare fuori il bordo bianco dell'ovale.
 """
@@ -11,7 +13,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'cards-src')
 OUT = os.path.join(ROOT, 'assets', 'cats')
-SIZE = 280
+SIZE = 420
+K = 3            # si lavora sulla carta ingrandita 3 volte: i bordi ritoccati vengono lisci invece che a scalini
 CATS = {
     'peachu':    ('rev_blue', 149, 232, 138),
     'gomu':      ('rev_red', 149, 232, 138),
@@ -23,6 +26,15 @@ CATS = {
 
 
 PALE = {'blue': (201, 217, 250), 'red': (251, 215, 215)}
+
+
+def grow(mask, px):
+    """Allarga una maschera di px pixel (a passi, che e' piu' svelto di un filtro enorme)."""
+    while px > 0:
+        step = min(px, 7)
+        mask = mask.filter(ImageFilter.MaxFilter(2 * step + 1))
+        px -= step
+    return mask
 
 
 def near(im, colour, tol):
@@ -43,12 +55,13 @@ def frame(card):
     pieno, passando solo su pixel bianchi e senza allontanarsi piu' di una
     dozzina di pixel."""
     rgb = Image.open(os.path.join(SRC, card + '.png')).convert('RGB')
-    m_full = near(rgb, rgb.getpixel((149, 30)), 22)
+    rgb = rgb.resize((rgb.width * K, rgb.height * K), Image.LANCZOS)
+    m_full = near(rgb, rgb.getpixel((149 * K, 30 * K)), 22)
     white = near(rgb, (255, 255, 255), 20)
-    band = m_full.filter(ImageFilter.MaxFilter(25))
-    reach = ImageChops.multiply(m_full.filter(ImageFilter.MaxFilter(5)), white)
+    band = grow(m_full, 12 * K)
+    reach = ImageChops.multiply(grow(m_full, 2 * K), white)
     for _ in range(12):
-        reach = ImageChops.multiply(ImageChops.multiply(reach.filter(ImageFilter.MaxFilter(3)), white), band)
+        reach = ImageChops.multiply(ImageChops.multiply(grow(reach, K), white), band)
     return rgb, m_full, reach
 
 
@@ -62,8 +75,11 @@ def ring():
         for c in RING_FROM:
             r = frame(c)[2]
             _ring = r if _ring is None else ImageChops.lighter(_ring, r)
-        _ring = _ring.filter(ImageFilter.MaxFilter(7))        # le scansioni sono storte di qualche pixel
+        _ring = grow(_ring, 3 * K)        # le scansioni sono storte di qualche pixel
     return _ring
+
+
+KEEP_RING = {'n5_red', 'n8_red'}     # qui il gatto bianco sta sopra il bordo dell'ovale: toglierlo rovina il pelo
 
 
 def flatten(im, card):
@@ -72,9 +88,11 @@ def flatten(im, card):
     resta su un fondo unito. Le carte scure (+4) restano come sono."""
     pale = PALE.get(card.split('_')[-1])
     if not pale:
-        return im
+        return im.resize((im.width * K, im.height * K), Image.LANCZOS)
     rgb, m_full, reach = frame(card)
-    kill = ImageChops.lighter(m_full, ImageChops.multiply(reach, ring())).filter(ImageFilter.MaxFilter(3))
+    edge = Image.new('L', rgb.size, 0) if card in KEEP_RING else ImageChops.multiply(reach, ring())
+    kill = grow(ImageChops.lighter(m_full, edge), K)
+    kill = kill.filter(ImageFilter.GaussianBlur(K * 0.5))      # bordo sfumato, non a scalini
     out = rgb.copy()
     out.paste(pale, (0, 0), kill)
     return out.convert('RGBA')
@@ -82,7 +100,7 @@ def flatten(im, card):
 
 def cut(card, cx, cy, r):
     im = flatten(Image.open(os.path.join(SRC, card + '.png')).convert('RGBA'), card)
-    im = im.crop((cx - r, cy - r, cx + r, cy + r)).resize((SIZE, SIZE), Image.LANCZOS)
+    im = im.crop(((cx - r) * K, (cy - r) * K, (cx + r) * K, (cy + r) * K)).resize((SIZE, SIZE), Image.LANCZOS)
     mask = Image.new('L', (SIZE * 4, SIZE * 4), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, SIZE * 4 - 1, SIZE * 4 - 1), fill=255)
     im.putalpha(mask.resize((SIZE, SIZE), Image.LANCZOS))

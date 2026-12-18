@@ -4,7 +4,7 @@ Riscrive due righe dello script, WORDS_RAW e CATS_RAW, e nient'altro.
 - le parole vengono da words/dict5.txt, dict6.txt, sol5.txt, sol6.txt
   (li scrive build_words.py), concatenate senza separatori;
 - i gatti da assets/cats/*.png (li scrive cut_cats.py), salvati come WebP in base64 alla loro
-  misura (280 px): rimpicciolirli li faceva vedere sgranati sui telefoni.
+  misura (420 px): rimpicciolirli li faceva vedere sgranati sui telefoni.
 """
 import base64, io, os, re, sys
 from PIL import Image
