@@ -64,7 +64,7 @@ function mkPhone(name, storage, hash){
   const ph = {name, storage: storage || new Map(), alive: true, uid: ++phoneSeq, els: {}};
   ph.setT = (fn, ms, rep) => {
     const t = {id: ++clock.seq, at: clock.now + Math.max(0, ms || 0), rep: rep ? Math.max(1, ms) : 0, owner: ph.uid,
-               fn: () => { if (ph.alive) fn() }};
+               fn: () => { if (ph.alive && !ph.asleep) fn() }};
     clock.timers.push(t); return t.id;
   };
   const clearT = id => { const i = clock.timers.findIndex(t => t.id === id); if (i >= 0) clock.timers.splice(i, 1) };
@@ -100,6 +100,9 @@ function mkPhone(name, storage, hash){
     clock.timers = clock.timers.filter(t => t.owner !== ph.uid);
     net.subs = net.subs.filter(ws => { if (ws.phone === ph){ ws.readyState = 3; return false } return true });
   };
+  /* telefono bloccato in tasca: i timer non girano e le socket cadono */
+  ph.sleep = () => { ph.asleep = true; ph.document.hidden = true; net.subs.filter(ws => ws.phone === ph).forEach(ws => { ws.readyState = 3; if (ws.onclose) ws.onclose() }) };
+  ph.wake = () => { ph.asleep = false; ph.document.hidden = false; ph.on_visibilitychange() };
   ph.offline = () => { net.down.add(name); net.subs.filter(ws => ws.phone === ph).forEach(ws => ws.close()) };
   ph.online = () => { net.down.delete(name); ph.ev('Net.reopen()') };
   return ph;
@@ -414,6 +417,45 @@ const settle = () => advance(300);
     eq(B.S().rows.length, 0, 'senza timer non succede niente');
   });
 
+  await test('chi si risveglia non cancella la riga dell\'altra', async () => {
+    const g = await pair({timer: 60}, 'gatto');
+    g.A.sleep(); await advance(40000);
+    g.B.type('mondo'); await advance(35000);
+    g.A.wake(); g.A.ev('tickTimer()'); await advance(8000);      // il primo giro arriva prima della rete
+    eq(g.B.S().rows[0], {by: 1, w: 'mondo'}, 'la sua riga resta');
+    ok(same(g), 'stesso stato');
+    const h = await pair({timer: 60}, 'gatto');
+    h.A.sleep(); await advance(40000);
+    h.B.type('gatto'); await advance(35000);
+    h.A.wake(); h.A.ev('tickTimer()'); await advance(8000);
+    eq([h.B.S().result, h.A.S().result], ['win', 'win'], 'una vittoria non si disfa');
+  });
+  await test('chi vede il turno in ritardo ha il suo tempo intero', async () => {
+    const g = await pair({timer: 60}, 'gatto');
+    g.A.sleep(); await advance(40000);
+    g.B.type('mondo'); await advance(20000);
+    g.A.wake(); await advance(3000);
+    eq(g.A.S().rows.length, 1, 'ha ricevuto la riga');
+    await advance(50000);
+    eq(g.B.S().rows.length, 1, "a 53 secondi dal risveglio l'altro telefono non gliel'ha bruciata");
+    await advance(12000);
+    eq(g.B.S().rows[1], {by: 0, w: ''}, 'scaduto il suo tempo, la brucia il suo telefono');
+    ok(same(g), 'stesso stato');
+  });
+  await test('rifiniture trovate dalla revisione', async () => {
+    const g = await pair({}, 'gatto');
+    g.B.type('gatto'); await advance(2500);
+    ok(g.A.sheet('sheetEnd'), 'foglio di fine partita aperto');
+    g.B.act('rematch'); await settle();
+    ok(!g.A.sheet('sheetEnd'), 'tornati in lobby il foglio si chiude');
+    const A = await solo({}, 'gatto');
+    const today = A.ev('todayRome(Date.now())');
+    A.storage.set('parole_daily', JSON.stringify({date: today, 6: {word: 'lavoro', rows: [], result: 'win', mode: 'solo'}}));
+    A.ev("commit(s => { s.daily = '2026-01-01' })"); A.type('gatto');
+    ok(A.ev("dailyDone('" + today + "', 6)"), 'una vecchia parola del giorno non cancella quella di oggi');
+    eq(A.ev("tilesHTML('<b>xy', null, 5)").indexOf('<b>'), -1, 'una riga arrivata da fuori non porta HTML');
+  });
+
   console.log('chat');
   await test('un messaggio arriva una volta sola', async () => {
     const g = await pair({}, 'gatto');
@@ -425,6 +467,11 @@ const settle = () => advance(300);
     ok(JSON.stringify(g.B.S()).indexOf('ciao') < 0, 'non sta nello stato');
     g.B.kill(); const B2 = mkPhone('B', g.B.storage); await advance(3000);
     eq(JSON.parse(B2.storage.get('parole_chat_' + B2.S().gid)).length, 1, 'riaprendo non si sdoppia');
+    const h = await pair({}, 'gatto');
+    h.A.act('chat', 'uno'); await settle();
+    h.B.ev("$('#btnChat').onclick()"); h.B.ev("closeSheet('sheetChat')");
+    h.B.kill(); const B3 = mkPhone('B', h.B.storage); await advance(3000);
+    ok(!B3.els['#chatDot'].on.has('on'), 'un messaggio già letto non riaccende il pallino');
     const A = await solo({}, 'gatto');
     eq(A.act('chat', 'ciao'), false, 'da soli niente chat');
   });

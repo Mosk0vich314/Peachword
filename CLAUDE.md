@@ -79,8 +79,12 @@ parole segrete 773 e 882.
   vedrebbero parole diverse (in due no, perche' la parola viaggia nello stato).
 - **Turno a tempo**: nello stato non c'e' nessuna scadenza. Ogni telefono conta da
   quando ha visto cambiare `S.n`; brucia la riga il telefono di chi e' di turno,
-  l'altro sei secondi dopo. `burn(s, n)` vale solo per quel turno, cosi' non si
-  bruciano due righe. Ricaricare la pagina fa ripartire il conto: e' un limite
+  l'altro sei secondi dopo, e solo se e' collegato. `burn(s, n)` vale solo per
+  quel turno, cosi' non si bruciano due righe. Due cose da non togliere: chi e'
+  di turno manda `{seen:n}` quando vede il turno, e l'altro riparte a contare da
+  li'; e un telefono che si risveglia (piu' di 3 s fra due giri di `tickTimer`)
+  e non e' di turno riparte a contare invece di bruciare da uno stato vecchio,
+  che cancellerebbe la riga scritta dall'altra nel frattempo. Ricaricare la pagina fa ripartire il conto: e' un limite
   noto.
 - **Statistiche** e parola del giorno stanno solo in `localStorage`, separate per
   "da soli" e "in due". Uscire da una parola del giorno a meta' non la segna come

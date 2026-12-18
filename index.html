@@ -461,6 +461,10 @@ function onRemote(text){
   if (!r || !r.gid) return;
   if (S && r.gid !== S.gid) return;
   if (r.chat){ chatAdd(r); return }
+  if (r.seen !== undefined){
+    if (S && r.by !== ME.id && r.seen === S.n && S.status === 'playing') turnSeen = {key: gameKey(S), at: Date.now()};
+    return;
+  }
   const sig = [r.gid, r.by, r.ping ? 'p' : 's', r.v || 0, r.ts].join('|');
   if (seenSig.indexOf(sig) >= 0) return;
   seenSig.push(sig); if (seenSig.length > 24) seenSig.shift();
@@ -514,13 +518,32 @@ setInterval(() => {
    d'accordo. Ognuno conta da quando ha visto cominciare il turno (turnSeen).
    La riga la brucia il telefono di chi deve giocare; se è spento ci pensa
    l'altro sei secondi dopo. */
-let turnSeen = {key:null, at:0};
+let turnSeen = {key:null, at:0}, ackKey = null, lastTick = 0;
 function timeLeft(){
   if (!S || S.status !== 'playing' || !S.opts.timer) return null;
-  if (turnSeen.key !== gameKey(S)) turnSeen = {key: gameKey(S), at: Date.now()};
+  if (turnSeen.key !== gameKey(S)){
+    turnSeen = {key: gameKey(S), at: Date.now()};
+    /* Chi deve giocare dice all'altro telefono "il turno l'ho visto adesso": se
+       l'ha visto in ritardo (telefono in tasca) l'altro riparte a contare da qui
+       e non gli brucia la riga mentre lui vede ancora del tempo. */
+    if (S.mode === 'duo' && myIdx() === S.turn && ackKey !== turnSeen.key){
+      ackKey = turnSeen.key;
+      Net.send(JSON.stringify({gid: S.gid, seen: S.n, by: ME.id, ts: Date.now()}));
+    }
+  }
   return S.opts.timer * 1000 - (Date.now() - turnSeen.at);
 }
 function tickTimer(){
+  /* Se fra un giro e l'altro sono passati più di tre secondi il telefono
+     dormiva, e lo stato che ha in mano può essere vecchio. Chi NON è di turno
+     non deve bruciare niente da uno stato vecchio (cancellerebbe la riga che
+     l'altra ha scritto nel frattempo): riparte a contare e si riallinea. */
+  const now = Date.now(), slept = lastTick && now - lastTick > 3000;
+  lastTick = now;
+  if (slept && S && S.status === 'playing' && S.opts.timer && myIdx() !== S.turn){
+    turnSeen = {key: gameKey(S), at: now};
+    if (Net.topic){ Net.reopen(); ping(true) }
+  }
   const left = timeLeft();
   const bar = $('#tbar');
   bar.classList.toggle('on', left !== null);
@@ -529,7 +552,7 @@ function tickTimer(){
   bar.classList.toggle('hot', left < 10000);
   if (left > 0) return;
   const mine = myIdx() === S.turn;
-  if (mine || left <= -6000){
+  if (mine || (left <= -6000 && Net.up && !Net.full)){
     const n = S.n;
     if (mine){ draft = ''; msg = 'Tempo scaduto: riga persa'; msgErr = true }
     commit(s => burn(s, n));
@@ -561,6 +584,7 @@ function recordResult(s){
   store.set('stats', st);
   if (s.daily){
     let d = store.get('daily');
+    if (d && d.date > s.daily) return;                  // una partita di ieri finita oggi non cancella quella di oggi
     if (!d || d.date !== s.daily) d = {date: s.daily};
     d[s.opts.len] = {word: s.word, rows: s.rows, result: s.result, mode: s.mode};
     store.set('daily', d);
@@ -599,7 +623,8 @@ function chatAdd(m){
   list.sort((a, b) => a.ts - b.ts);
   while (list.length > 60) list.shift();
   store.set(chatKey(), list);
-  if (m.by !== ME.id && !sheetOpen('sheetChat')) chatUnread++;
+  const read = store.get('chatread');
+  if (m.by !== ME.id && !sheetOpen('sheetChat') && !(read && read.gid === S.gid && m.ts <= read.ts)) chatUnread++;
   renderChat();
 }
 function chatSend(text){
@@ -633,7 +658,7 @@ const KEYS = ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<'];
 function tilesHTML(w, sc, len){
   let h = '';
   for (let i = 0; i < len; i++){
-    const c = w[i] || '';
+    const c = esc(w[i] || '');
     h += '<div class="tile' + (sc ? ' s' + sc[i] : c ? ' has' : '') + '">' + c + '</div>';
   }
   return h;
@@ -658,7 +683,7 @@ function paintStatus(){
 function render(){
   if (!S){ show('s-home'); return }
   Net.paint();
-  if (S.status === 'lobby'){ renderLobby(); show('s-lobby'); syncDone(); return }
+  if (S.status === 'lobby'){ closeSheet('sheetEnd'); renderLobby(); show('s-lobby'); syncDone(); return }
   show('s-game');
   const len = S.opts.len, me = myIdx(), over = S.status === 'over';
   $('#gPlayers').innerHTML = S.players.filter(p => p).map((p, i) =>
@@ -806,7 +831,7 @@ function ensureMe(){
   store.set('me', ME);
   return ME;
 }
-function resetLocal(){ draft = ''; msg = ''; flipKey = null; endKey = null; chatUnread = 0; turnSeen = {key:null, at:0} }
+function resetLocal(){ draft = ''; msg = ''; flipKey = null; endKey = null; chatUnread = 0; turnSeen = {key:null, at:0}; lastTick = 0 }
 function createGame(mode){
   if (!ensureMe()) return;
   if (mode === 'duo' && joinCode) return joinGame(joinCode);
@@ -925,7 +950,7 @@ const openRules = () => { closeSheet('sheetMenu'); renderRules(); openSheet('she
 $('#btnStats').onclick = $('#homeStats').onclick = openStats;
 $('#btnRules').onclick = $('#homeRules').onclick = $('#btnRulesLobby').onclick = openRules;
 $('#btnLeave').onclick = $('#btnLeaveLobby').onclick = leave;
-$('#btnChat').onclick = () => { chatUnread = 0; renderChat(); openSheet('sheetChat') };
+$('#btnChat').onclick = () => { chatUnread = 0; if (S) store.set('chatread', {gid: S.gid, ts: Date.now()}); renderChat(); openSheet('sheetChat') };
 const sendChat = () => { const i = $('#chatIn'); if (chatSend(i.value)) i.value = '' };
 $('#chatSend').onclick = sendChat;
 /* La cache di GitHub Pages si scavalca con una query sempre diversa; l'hash resta. */
