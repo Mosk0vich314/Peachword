@@ -127,9 +127,12 @@ Collegamento, battito e relay sono quelli di PeachBOOM: i perche' stanno nel
 
 ## Pubblicare
 
-Non e' ancora pubblicato. E' fatto per GitHub Pages come PeachUNO: basterebbe un
-repository con Pages acceso sul ramo principale. **`const VERSION` va cambiata a
-ogni pubblicazione**; il tasto "Aggiorna il gioco" scavalca la cache.
+E' pubblicato con GitHub Pages, come PeachUNO, su
+https://mosk0vich314.github.io/Peachword/ (repository `Mosk0vich314/Peachword`,
+ramo `main`, cartella principale). **Un push su `main` e' la pubblicazione**: va
+online in circa un minuto, quindi si fa solo quando Andrea lo chiede.
+**`const VERSION` va cambiata a ogni pubblicazione**; il tasto "Aggiorna il
+gioco" scavalca la cache.
 
 ## Convenzioni
 
