@@ -35,7 +35,7 @@ words/banned.txt        parole valide come tentativo ma mai scelte come segrete
 words/dict5|6.txt       tentativi accettati (rigenerabili)
 words/sol5|6.txt        parole segrete possibili (rigenerabili)
 assets/cards-src/       le otto carte di PeachUNO da cui si ritagliano i gatti
-assets/src/             immagini date da Andrea, gia' senza cornice (insieme.png: i due gatti coi joystick)
+assets/src/             immagini date da Andrea, gia' senza cornice (insieme.png: i due gatti coi joystick; sconfitta.jpg: l'idrante)
 assets/cats/            i ritagli tondi, piu' provino.png per controllarli
 tools/build_words.py    words/raw + extra + banned -> dict e sol
 tools/cut_cats.py       assets/cards-src -> assets/cats
@@ -133,6 +133,7 @@ Nessun nome, colore o disegno preso da giochi esistenti.
 
 Palette (scelta da Andrea il 19 dicembre 2026): pastello sul giallo ocra, fondo
 chiaro `--bg1`/`--bg2`, testo marrone `--ink`, pulsanti ocra `--accent`. Le
-lettere "altrove" sono corallo (`--near`), non arancione, perche' sull'ocra
-l'arancione non si staccava. `color-scheme: only light` impedisce al browser
+lettere "altrove" sono arancione vivo (`--near`): Andrea ha scartato il corallo
+perche' il rosso sembra "sbagliato". Deve restare piu' carico dell'ocra dei
+pulsanti, altrimenti non si stacca. `color-scheme: only light` impedisce al browser
 di scurire la pagina da solo (Brave lo faceva, e anneriva campi e pulsanti).

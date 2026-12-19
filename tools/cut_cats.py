@@ -19,7 +19,6 @@ CATS = {
     'peachu':    ('rev_blue', 149, 232, 138),
     'gomu':      ('rev_red', 149, 232, 138),
     'vittoria':  ('n8_red', 149, 232, 142),
-    'sconfitta': ('draw4_c', 138, 285, 100),
     'attesa':    ('n9_blue', 149, 232, 140),
 }
 
@@ -108,11 +107,18 @@ def cut(card, cx, cy, r):
 
 # Immagini date da Andrea, gia' senza cornice: si allarga solo un po' lo sfondo
 # (del suo stesso colore) perche' il cerchio non tagli le orecchie.
-PHOTOS = {'insieme': ('insieme.png', 0.10)}
+# Il terzo valore, se c'e', e' il riquadro (x0, y0, x1, y1) in millesimi del lato
+# da tenere prima di tutto il resto.
+PHOTOS = {
+    'insieme': ('insieme.png', 0.10),
+    'sconfitta': ('sconfitta.jpg', 0.0, (30, 95, 930, 995)),
+}
 
 
-def cut_photo(name, margin):
+def cut_photo(name, margin, box=None):
     im = Image.open(os.path.join(ROOT, 'assets', 'src', name)).convert('RGB')
+    if box:
+        im = im.crop(tuple(int(v * (im.width if i % 2 == 0 else im.height) / 1000) for i, v in enumerate(box)))
     side = max(im.size)
     pad = int(side * margin)
     canvas = Image.new('RGB', (side + 2 * pad, side + 2 * pad), im.getpixel((4, 4)))
