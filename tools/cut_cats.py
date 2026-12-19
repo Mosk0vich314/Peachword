@@ -77,7 +77,16 @@ def ring():
     return _ring
 
 
-KEEP_RING = {'n5_red', 'n8_red'}     # qui il gatto bianco sta sopra il bordo dell'ovale: toglierlo rovina il pelo
+KEEP_RING = {'n5_red'}     # qui il gatto bianco sta sopra il bordo dell'ovale: toglierlo rovina il pelo
+
+
+def outside(card):
+    """Maschera di cio' che sta fuori dai gatti: si parte dall'angolo della carta
+    e ci si allarga senza attraversare i contorni scuri. Serve a non scambiare
+    per bordo dell'ovale il pelo bianco del gatto che gli passa davanti."""
+    wall = grow(ink(card).point(lambda v: 255 if v > 100 else 0), K)      # un po' piu' spesso: chiude i buchini del tratto
+    ImageDraw.floodfill(wall, (2, 2), 128)
+    return grow(wall.point(lambda v: 255 if v == 128 else 0), K)
 
 
 def flatten(im, card):
@@ -88,7 +97,7 @@ def flatten(im, card):
     if not pale:
         return im.resize((im.width * K, im.height * K), Image.LANCZOS)
     rgb, m_full, reach = frame(card)
-    edge = Image.new('L', rgb.size, 0) if card in KEEP_RING else ImageChops.multiply(reach, ring())
+    edge = Image.new('L', rgb.size, 0) if card in KEEP_RING else ImageChops.multiply(ImageChops.multiply(reach, ring()), outside(card))
     kill = grow(ImageChops.lighter(m_full, edge), K)
     kill = kill.filter(ImageFilter.GaussianBlur(K * 0.5))      # bordo sfumato, non a scalini
     out = rgb.copy()
