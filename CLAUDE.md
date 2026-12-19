@@ -19,6 +19,12 @@ Sito statico, nessun backend, nessun account.
 dizionario e immagini stanno lì dentro. Niente bundler, niente file esterni; le
 uniche risorse esterne sono i font di Google, con ripiego di sistema.
 
+L'unica eccezione sono `manifest.webmanifest` e la cartella `icons/`: servono
+perche' il telefono proponga "Installa app", e il browser li vuole come file
+veri (un manifest scritto dentro la pagina non viene accettato). Il gioco
+funziona anche senza. Le icone si rifanno con `python tools/make_icons.py`.
+Non c'e' un service worker, apposta: terrebbe in cache le versioni vecchie.
+
 ## Struttura
 
 ```
