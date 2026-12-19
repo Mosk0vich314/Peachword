@@ -1,4 +1,4 @@
-/* Le prove di PeachPAROLE. Non serve niente oltre a Node:
+/* Le prove di Peachword. Non serve niente oltre a Node:
 
        node tools/test_game.js
 

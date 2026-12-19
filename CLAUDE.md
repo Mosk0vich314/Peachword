@@ -1,4 +1,9 @@
-# PeachPAROLE
+# Peachword
+
+Il nome e' Peachword (come "password"), scelto da Andrea il 19 dicembre 2026:
+scritto cosi', con "word" minuscolo e in terracotta nel titolo. Repository,
+indirizzo, topic dei relay (`peachparole-`) e chiavi `parole_*` tengono il nome
+vecchio apposta: cambiarli romperebbe link, partite e statistiche salvate.
 
 Gioco di parole cooperativo: si indovina una parola italiana di 5 o 6 lettere in
 sei righe. In due si scrive una riga a testa sulla stessa griglia, da due
