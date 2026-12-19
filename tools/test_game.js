@@ -4,8 +4,7 @@
 
    Prende lo <script> di index.html e lo fa girare in "telefoni" finti (contesti
    separati, ognuno col suo localStorage), collegati da un relay in memoria che
-   imita i tre ntfy. Il tempo è finto anche lui. L'impalcatura viene da
-   tools/test_boom.js di PeachUNO. */
+   imita i tre ntfy. Il tempo è finto anche lui. */
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const SRC = html.match(/<script>([\s\S]*)<\/script>/)[1];

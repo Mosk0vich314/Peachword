@@ -1,6 +1,6 @@
 """Ritaglia i gatti tondi dalle carte sorgente.  python tools/cut_cats.py
 
-Legge assets/cards-src/ (carte 298x464 copiate da PeachUNO) e scrive
+Legge assets/cards-src/ (carte 298x464) e scrive
 assets/cats/<nome>.png, 420x420. Le carte sono piccole (298x464, e i fogli
 originali non hanno di piu'): il ritaglio copre circa 280 pixel, quindi qui lo
 si ingrandisce con cura invece di lasciarlo fare al telefono con trasparenza fuori dal cerchio, piu' un

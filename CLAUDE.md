@@ -7,9 +7,7 @@ vecchio apposta: cambiarli romperebbe link, partite e statistiche salvate.
 
 Gioco di parole cooperativo: si indovina una parola italiana di 5 o 6 lettere in
 sei righe. In due si scrive una riga a testa sulla stessa griglia, da due
-telefoni; si può giocare anche da soli. Lo stile è ispirato a PeachUNO
-(`../Peachuno`), da cui viene anche il modo in cui i telefoni si parlano, ma è un
-gioco e un repository a sé.
+telefoni; si può giocare anche da soli. È un gioco e un repository a sé.
 
 Sito statico, nessun backend, nessun account.
 
@@ -34,7 +32,7 @@ words/extra.txt         parole vere che mancano negli elenchi: si aggiungono qui
 words/banned.txt        parole valide come tentativo ma mai scelte come segrete
 words/dict5|6.txt       tentativi accettati (rigenerabili)
 words/sol5|6.txt        parole segrete possibili (rigenerabili)
-assets/cards-src/       le otto carte di PeachUNO da cui si ritagliano i gatti
+assets/cards-src/       le otto carte da cui si ritagliano i gatti
 assets/src/             immagini date da Andrea, gia' senza cornice (insieme.png: i due gatti coi joystick; vittoria.jpg: il gatto bianco sul grigio col portatile; sconfitta.jpg: l'idrante)
 assets/cats/            i ritagli tondi, piu' provino.png per controllarli
 tools/build_words.py    words/raw + extra + banned -> dict e sol
@@ -122,12 +120,44 @@ S = { gid, code, v, ts, by, status:'lobby'|'playing'|'over', mode:'solo'|'duo',
 I colori non stanno nello stato: si ricalcolano con `score(riga, parola)`.
 Ogni modifica passa da `commit(fn)`; se `fn` ritorna `false` non parte niente.
 La chat viaggia in messaggi a parte (`{gid, chat:1, ...}`), non dentro `S`.
-Collegamento, battito e relay sono quelli di PeachBOOM: i perche' stanno nel
-`CLAUDE.md` di PeachUNO. Topic `peachparole-<codice>`, chiavi `parole_*`.
+Topic `peachparole-<codice>`, chiavi `parole_*`.
+
+## Come si parlano i due telefoni
+
+Non c'e' un server: si usano relay **ntfy** pubblici, che non chiedono
+registrazione. Si pubblica con una `fetch` POST e si ascolta con una WebSocket
+(`wss://<host>/<topic>/ws?since=10h`). Ogni messaggio e' lo stato completo
+della partita; vince sempre la versione piu' alta, quindi una mossa persa si
+ricuce da sola. Il codice ha 4 caratteri, che sono pochi: per questo dentro ogni
+messaggio c'e' anche `gid`, e una vecchia partita rimasta sullo stesso codice
+non disturba.
+
+- **I relay sono tre e si usano tutti insieme** (`RELAYS`): ogni messaggio esce
+  su tutti e si ascoltano tutti. Con il solo `ntfy.sh` non funzionava, perche'
+  la sua quota e' contata per indirizzo IP e sui dati mobili l'indirizzo e'
+  condiviso con molti sconosciuti. Se un relay e' pieno o giu' gli altri portano
+  avanti la partita; il pallino diventa rosso solo se nessuno accetta. Sono
+  istanze tenute su da volontari: se una muore si toglie dalla lista.
+- **Le copie vanno buttate.** Lo stesso messaggio arriva una volta per relay:
+  `onRemote` tiene la firma delle ultime 24 (`seenSig`) e scarta i doppioni,
+  altrimenti ogni ricucitura partirebbe in triplice copia.
+- **Battito**: se per 9 secondi non passa niente si manda il solo numero di
+  versione, e chi e' avanti rimanda la partita intera. Il battito rallenta da
+  solo (`BEAT` 9→20→45→90→180 s, `INVITE` 15→30→60→120 s) e si azzera con una
+  mossa vera, uno stato nuovo o un topic nuovo. Un battito con la stessa
+  versione non deve azzerare `beatStep`, se no i due telefoni si tengono
+  svegli a vicenda e consumano la quota.
+- **Tetto di 3900 byte per messaggio** (`Net.send` rifiuta oltre; i relay ne
+  accettano 4096). `test_game.js` stampa il messaggio piu' grande: se aggiungi
+  campi allo stato, controllalo.
+- **La chat non sta nello stato apposta**: ci verrebbe rispedita intera a ogni
+  mossa e farebbe superare il tetto. Con `since=10h` i messaggi delle ultime
+  ore ritornano da soli riaprendo il gioco, quindi `chatAdd` riconosce i
+  doppioni da `by` + `ts`.
 
 ## Pubblicare
 
-E' pubblicato con GitHub Pages, come PeachUNO, su
+E' pubblicato con GitHub Pages su
 https://mosk0vich314.github.io/Peachword/ (repository `Mosk0vich314/Peachword`,
 ramo `main`, cartella principale). **Un push su `main` e' la pubblicazione**: va
 online in circa un minuto, quindi si fa solo quando Andrea lo chiede.
