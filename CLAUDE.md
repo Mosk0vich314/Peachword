@@ -61,14 +61,17 @@ scambiati, e `renderEnd` sceglie.
 
 ## Le parole
 
-Misurato il 19 dicembre 2026: dizionario 8654 parole da 5 lettere e 19004 da 6;
-parole segrete 652 e 757.
+Misurato il 19 dicembre 2026: dizionario 8726 parole da 5 lettere e 19108 da 6;
+parole segrete 659 e 765.
 
 - Dizionario = unione di quattro elenchi di `napolux/paroleitaliane` piu'
   `extra.txt`, tenendo solo le parole fatte di `a-z` (niente accenti).
 - **Quegli elenchi hanno dei buchi**: mancavano "mondo", "sotto", "lavoro" e molte
   parole comuni in -o. `extra.txt` contiene quelle trovate rileggendo a mano le
-  20 000 parole piu' frequenti; altre mancheranno. Quando il gioco rifiuta una
+  20 000 parole piu' frequenti, piu' quelle trovate confrontando il dizionario
+  con tutte le 50 000 di `it_50k.txt` (cosi' e' saltato fuori "cedro", e anche
+  plurali comuni come "carni", "forni", "paste": i buchi non sono solo in -o).
+  Le parole fuori da `it_50k.txt` non si possono controllare cosi': altre mancheranno. Quando il gioco rifiuta una
   parola giusta, si aggiunge li'.
 - Parole segrete = parole del dizionario fra le prime 7000 (`TOP` in
   `build_words.py`) di `it_50k.txt`, meno `lista_badwords.txt`, meno `banned.txt`.

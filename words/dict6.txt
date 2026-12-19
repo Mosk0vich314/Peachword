@@ -62,6 +62,7 @@ abondi
 aborra
 aborre
 aborro
+aborti
 aborto
 abrada
 abrade
@@ -105,6 +106,7 @@ accasa
 accasi
 acceca
 acceda
+accede
 accedi
 accedo
 accesa
@@ -130,6 +132,7 @@ acculi
 accusa
 accuse
 accusi
+accuso
 acedia
 acedie
 acerba
@@ -190,6 +193,7 @@ acusma
 acusmi
 acuzie
 adagia
+adagio
 adatta
 adatte
 adatti
@@ -344,6 +348,7 @@ affare
 affari
 affida
 affidi
+affido
 affila
 affili
 affina
@@ -355,6 +360,7 @@ affisi
 afflai
 affoca
 affoga
+affogo
 affuma
 affumi
 afgana
@@ -615,6 +621,7 @@ allele
 alleli
 allelo
 allena
+alleni
 alleno
 alleva
 allevi
@@ -787,6 +794,7 @@ ammaia
 ammaio
 ammala
 ammali
+ammalo
 ammara
 ammari
 ammeta
@@ -1024,8 +1032,10 @@ aporie
 appaci
 appaga
 appaia
+appaio
 appara
 appare
+appari
 appeal
 appena
 appeni
@@ -1257,6 +1267,7 @@ arrapi
 arreca
 arreda
 arredi
+arredo
 arrena
 arreni
 arresa
@@ -1368,6 +1379,7 @@ aspidi
 aspido
 aspira
 aspiri
+aspiro
 assale
 assede
 assedi
@@ -1491,6 +1503,7 @@ attini
 attino
 attira
 attiri
+attiro
 attiva
 attive
 attivi
@@ -1587,6 +1600,7 @@ avante
 avanti
 avanza
 avanzi
+avanzo
 avaria
 avarie
 avatar
@@ -1778,6 +1792,7 @@ balchi
 balena
 balene
 baleni
+baleno
 balera
 balere
 balira
@@ -2258,6 +2273,7 @@ bobine
 bobini
 bocche
 boccia
+boccio
 bociai
 bocino
 bodies
@@ -2436,6 +2452,7 @@ bracci
 brache
 brachi
 bracia
+braghe
 braghi
 bragia
 bragie
@@ -2509,11 +2526,13 @@ brighi
 brilla
 brille
 brilli
+brillo
 brinai
 brince
 brinci
 brinda
 brindi
+brindo
 briosa
 briose
 briosi
@@ -2750,6 +2769,7 @@ caccao
 cacche
 cacchi
 caccia
+caccio
 cachet
 caciai
 cacico
@@ -2805,6 +2825,7 @@ calami
 calamo
 calano
 calare
+calata
 calate
 calati
 calato
@@ -3431,6 +3452,7 @@ cicada
 cicade
 cicadi
 cicala
+cicale
 cicali
 ciccai
 cicche
@@ -3752,6 +3774,7 @@ colbac
 colcai
 colchi
 colcos
+colera
 colere
 coleus
 colica
@@ -4212,6 +4235,7 @@ cumoli
 cumolo
 cumula
 cumuli
+cumulo
 cunzia
 cunzie
 cuoche
@@ -4399,12 +4423,14 @@ deciso
 decora
 decore
 decori
+decoro
 decuri
 dedala
 dedale
 dedali
 dedalo
 dedica
+dedico
 dedita
 dedite
 dediti
@@ -4446,6 +4472,7 @@ delate
 delati
 delato
 delave
+delega
 delera
 delere
 delero
@@ -4811,6 +4838,7 @@ dirubi
 dirubo
 dirupa
 dirupi
+dirupo
 diruta
 dirute
 diruti
@@ -4854,6 +4882,7 @@ disuno
 disusa
 disuse
 disusi
+disuso
 disvia
 disvii
 ditale
@@ -5205,6 +5234,7 @@ duerni
 duerno
 duetta
 duetti
+duetto
 dugaia
 dugaie
 duglia
@@ -5268,6 +5298,7 @@ eccedo
 eccidi
 eccita
 ecciti
+eccito
 eccoci
 eccola
 eccole
@@ -5774,6 +5805,7 @@ esedra
 esedre
 esegua
 esegue
+esegui
 eseguo
 esempi
 esenta
@@ -5817,6 +5849,7 @@ esorni
 esorno
 esorta
 esorti
+esorto
 esosio
 espada
 espero
@@ -6070,6 +6103,7 @@ farine
 farnia
 farnie
 fascia
+fascio
 faseli
 faselo
 fasico
@@ -6099,9 +6133,11 @@ fatevi
 fathom
 fatica
 fatici
+fatico
 fatiga
 fatigo
 fatina
+fatine
 fatino
 fausta
 fauste
@@ -6158,6 +6194,7 @@ fedavo
 fedayn
 fedele
 fedeli
+federa
 federe
 federi
 fedina
@@ -6190,6 +6227,7 @@ fellah
 felpai
 feltra
 feltri
+feltro
 feluca
 femico
 femina
@@ -6270,6 +6308,7 @@ fetono
 fetore
 fetori
 fiacca
+fiacco
 fiacre
 fiamma
 fiamme
@@ -6290,6 +6329,7 @@ ficate
 ficati
 ficato
 ficcai
+ficchi
 fiches
 fichus
 fidano
@@ -6483,8 +6523,10 @@ focosa
 focose
 focosi
 focoso
+fodera
 fodere
 foderi
+fodero
 fodina
 fodine
 fodire
@@ -7073,6 +7115,7 @@ ghieve
 ghigna
 ghigne
 ghigni
+ghigno
 ghinda
 ghinde
 ghindi
@@ -7765,6 +7808,7 @@ igniti
 ignito
 ignora
 ignori
+ignoro
 ignota
 ignote
 ignoti
@@ -7989,10 +8033,12 @@ incuti
 incuto
 indaco
 indaga
+indago
 indiai
 indica
 indice
 indici
+indico
 indige
 indire
 indisi
@@ -8208,6 +8254,7 @@ invite
 inviti
 invito
 invoca
+invoco
 invola
 involi
 inziga
@@ -8516,6 +8563,7 @@ labore
 labori
 laboro
 laccai
+lacche
 lacchi
 laccia
 laccio
@@ -8936,6 +8984,7 @@ limino
 limita
 limite
 limiti
+limito
 limnea
 limnee
 limola
@@ -9038,6 +9087,7 @@ litici
 litico
 litiga
 litigi
+litigo
 litino
 litote
 litoti
@@ -9694,6 +9744,8 @@ micene
 micete
 miceti
 micida
+micina
+micino
 micosi
 micron
 mielia
@@ -9810,6 +9862,7 @@ mistra
 misura
 misure
 misuri
+misuro
 mitema
 mitemi
 mitena
@@ -11142,6 +11195,7 @@ osseti
 ossian
 ossida
 ossidi
+ossido
 ossina
 ossine
 ossoso
@@ -11832,6 +11886,7 @@ piatto
 piazza
 piazze
 piazzi
+piazzo
 picara
 picare
 picari
@@ -11875,6 +11930,7 @@ pigiai
 pigidi
 pigino
 piglia
+piglio
 pigmea
 pigmee
 pigmei
@@ -12028,6 +12084,7 @@ placet
 plachi
 plaghe
 plagia
+plagio
 plaids
 planai
 planar
@@ -12304,6 +12361,7 @@ pregai
 pregar
 preghi
 pregia
+pregio
 pregna
 pregne
 pregni
@@ -12593,6 +12651,7 @@ quidam
 quieta
 quiete
 quieti
+quieto
 quinci
 quindi
 quinoa
@@ -12885,6 +12944,7 @@ reciso
 recita
 recite
 reciti
+recito
 reclam
 recole
 recoli
@@ -12991,6 +13051,7 @@ regner
 regola
 regole
 regoli
+regolo
 regula
 regule
 relais
@@ -13100,6 +13161,7 @@ reposi
 repudi
 reputa
 reputi
+reputo
 requia
 requie
 reseca
@@ -13169,6 +13231,7 @@ rialti
 rialto
 rialza
 rialzi
+rialzo
 riamai
 riando
 rianim
@@ -13215,9 +13278,11 @@ ricalc
 ricali
 ricama
 ricami
+ricamo
 ricatt
 ricava
 ricavi
+ricavo
 ricche
 ricchi
 riccia
@@ -13469,6 +13534,7 @@ riotta
 riotti
 riotto
 ripaga
+ripago
 ripara
 ripari
 riparo
@@ -13506,6 +13572,7 @@ risaia
 risaie
 risaii
 risale
+risali
 risalt
 risana
 risani
@@ -13607,6 +13674,7 @@ rivedi
 rivedo
 rivela
 riveli
+rivelo
 rivera
 rivide
 rividi
@@ -13819,6 +13887,7 @@ rovigo
 rovina
 rovine
 rovini
+rovino
 rovist
 rubano
 rubare
@@ -14043,6 +14112,7 @@ salito
 saliva
 salive
 salivi
+salivo
 saloli
 salolo
 salome
@@ -14207,6 +14277,7 @@ sbalza
 sbalzi
 sbanca
 sbanda
+sbando
 sbarba
 sbarbe
 sbarbi
@@ -14290,6 +14361,7 @@ sbrani
 sbrego
 sbrici
 sbriga
+sbrigo
 sbrina
 sbrini
 sbrinz
@@ -14329,6 +14401,7 @@ scalca
 scalci
 scalda
 scaldi
+scaldo
 scalea
 scalee
 scalei
@@ -14339,12 +14412,14 @@ scalmi
 scalmo
 scalpa
 scalpi
+scalpo
 scalva
 scalvi
 scalvo
 scalza
 scalze
 scalzi
+scalzo
 scambi
 scampa
 scampe
@@ -14380,6 +14455,7 @@ scarso
 scarta
 scarte
 scarti
+scarto
 scarza
 scarze
 scarzi
@@ -14586,6 +14662,7 @@ scorbi
 scorce
 scorda
 scordi
+scordo
 scores
 scorga
 scorge
@@ -14622,6 +14699,7 @@ scotio
 scotta
 scotte
 scotti
+scotto
 scouts
 scovai
 scover
@@ -14712,6 +14790,7 @@ sdarsi
 sdazia
 sdegna
 sdegni
+sdegno
 sdemmo
 sdenta
 sdenti
@@ -14748,6 +14827,7 @@ sdotti
 sdotto
 sdraia
 sdraie
+sdraio
 sdroga
 sdrogo
 sdruce
@@ -15226,6 +15306,7 @@ siasti
 sibari
 sibila
 sibili
+sibilo
 sicana
 sicane
 sicani
@@ -15300,6 +15381,7 @@ silone
 silono
 silura
 siluri
+siluro
 silute
 siluto
 silvia
@@ -15484,6 +15566,7 @@ smolli
 smollo
 smonta
 smonti
+smonto
 smorba
 smorbi
 smorii
@@ -15891,6 +15974,7 @@ spesai
 speser
 spessa
 spesse
+spessi
 spesso
 spetra
 spetri
@@ -15907,6 +15991,7 @@ spiaci
 spiamo
 spiana
 spiani
+spiano
 spiare
 spiata
 spiate
@@ -15919,6 +16004,7 @@ spicai
 spicca
 spicce
 spicci
+spicco
 spiche
 spichi
 spider
@@ -16066,6 +16152,7 @@ spunge
 spunta
 spunte
 spunti
+spunto
 spuola
 spuole
 spurai
@@ -16174,6 +16261,7 @@ stazze
 stazzi
 steato
 stecca
+stecco
 steche
 stella
 stelle
@@ -16212,6 +16300,7 @@ sterra
 sterri
 sterza
 sterzi
+sterzo
 stessa
 stesse
 stessi
@@ -16382,6 +16471,7 @@ strega
 strema
 streme
 stremi
+stremo
 strepa
 strepe
 strepi
@@ -16418,6 +16508,7 @@ strupo
 stuart
 stubai
 stucca
+stucco
 studia
 studio
 stufai
@@ -16544,6 +16635,7 @@ suoner
 supera
 supere
 superi
+supero
 supina
 supine
 supini
@@ -16715,6 +16807,7 @@ taccai
 tacche
 tacchi
 taccia
+taccio
 tacere
 tacete
 taceva
@@ -16723,6 +16816,7 @@ tacevo
 tacita
 tacite
 taciti
+tacito
 tackle
 tacque
 tacqui
@@ -17373,6 +17467,7 @@ traghi
 traina
 traine
 traini
+traino
 traira
 traire
 trairo
@@ -17492,6 +17587,7 @@ trighe
 triino
 trilla
 trilli
+trillo
 trinai
 trinca
 trinci
@@ -17554,6 +17650,7 @@ troppo
 trosce
 trotta
 trotti
+trotto
 troupe
 trovai
 trovar
@@ -18250,6 +18347,7 @@ vasare
 vasari
 vasaro
 vasche
+vasino
 vassoi
 vastai
 vavola
@@ -18287,6 +18385,7 @@ vegano
 vegeta
 vegete
 vegeti
+vegeto
 vegghi
 veggia
 veglia
@@ -18342,6 +18441,7 @@ vendei
 venena
 veneni
 veneno
+venera
 venere
 veneri
 veneta
@@ -18550,6 +18650,7 @@ visino
 visita
 visite
 visiti
+visito
 visiva
 visive
 visivi
@@ -18635,6 +18736,7 @@ vocavi
 vocavo
 voceri
 vociai
+vocina
 vocino
 vocita
 vociti
@@ -18909,6 +19011,8 @@ zeugma
 zeugmi
 zibibi
 zibibo
+zietta
+zietto
 zifera
 zifere
 zigana
