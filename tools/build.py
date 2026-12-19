@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, 'index.html')
-CATS = ['peachu', 'gomu', 'insieme', 'vittoria', 'sconfitta', 'attesa']
+CATS = ['peachu', 'gomu', 'insieme', 'vittoria', 'sconfitta_gomu', 'sconfitta_peachu', 'attesa']
 
 
 def words(name):

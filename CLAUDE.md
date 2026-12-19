@@ -35,7 +35,7 @@ words/banned.txt        parole valide come tentativo ma mai scelte come segrete
 words/dict5|6.txt       tentativi accettati (rigenerabili)
 words/sol5|6.txt        parole segrete possibili (rigenerabili)
 assets/cards-src/       le otto carte di PeachUNO da cui si ritagliano i gatti
-assets/src/             immagini date da Andrea, gia' senza cornice (insieme.png: i due gatti coi joystick; sconfitta.jpg: l'idrante)
+assets/src/             immagini date da Andrea, gia' senza cornice (insieme.png: i due gatti coi joystick; vittoria.jpg: il gatto bianco sul grigio col portatile; sconfitta.jpg: l'idrante)
 assets/cats/            i ritagli tondi, piu' provino.png per controllarli
 tools/build_words.py    words/raw + extra + banned -> dict e sol
 tools/cut_cats.py       assets/cards-src -> assets/cats
@@ -54,7 +54,12 @@ node tools/test_game.js
 ```
 
 `build.py` riscrive solo le due righe `const WORDS_RAW` e `const CATS_RAW`.
-Serve Pillow per `cut_cats.py` e `build.py`.
+Serve Pillow per `cut_cats.py` e `build.py`, e numpy per `cut_cats.py`.
+
+Nella sconfitta viene bagnato il gatto di chi ha scritto (o lasciato scadere)
+l'ultima riga: `cut_cats.py` fa due immagini da `sconfitta.jpg`,
+`sconfitta_gomu` com'e' e `sconfitta_peachu` coi colori dei due gatti
+scambiati, e `renderEnd` sceglie.
 
 ## Le parole
 
@@ -128,7 +133,9 @@ ogni pubblicazione**; il tasto "Aggiorna il gioco" scavalca la cache.
 
 ## Convenzioni
 
-Interfaccia e commenti in italiano, dando del tu; l'altra giocatrice e' "lei".
+Interfaccia e commenti in italiano, dando del tu. Nell'interfaccia chi gioca con
+te non ha genere (niente "lei", "scrivile"): giocano Andrea e la sua ragazza, e
+la stessa frase la leggono tutti e due. Nei commenti del codice "lei" e' rimasto.
 Nessun nome, colore o disegno preso da giochi esistenti.
 
 Palette (scelta da Andrea il 19 dicembre 2026): pastello sul giallo ocra, fondo

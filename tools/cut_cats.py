@@ -8,6 +8,7 @@ provino da guardare. Ogni voce e' (carta, centro x, centro y, raggio): il
 raggio va tenuto stretto abbastanza da lasciare fuori il bordo bianco dell'ovale.
 """
 import os
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +19,6 @@ K = 3            # si lavora sulla carta ingrandita 3 volte: i bordi ritoccati v
 CATS = {
     'peachu':    ('rev_blue', 149, 232, 138),
     'gomu':      ('rev_red', 149, 232, 138),
-    'vittoria':  ('n8_red', 149, 232, 142),
     'attesa':    ('n9_blue', 149, 232, 140),
 }
 
@@ -144,15 +144,53 @@ def cut(card, cx, cy, r):
 # Immagini date da Andrea, gia' senza cornice: si allarga solo un po' lo sfondo
 # (del suo stesso colore) perche' il cerchio non tagli le orecchie.
 # Il terzo valore, se c'e', e' il riquadro (x0, y0, x1, y1) in millesimi del lato
-# da tenere prima di tutto il resto.
+# da tenere prima di tutto il resto. Il quarto dice di scambiare i colori dei
+# due gatti: nella sconfitta viene bagnato chi ha scritto l'ultima riga, quindi
+# serve la stessa scena una volta col grigio sotto e una col bianco.
 PHOTOS = {
     'insieme': ('insieme.png', 0.10),
-    'sconfitta': ('sconfitta.jpg', 0.0, (30, 95, 930, 995)),
+    'vittoria': ('vittoria.jpg', 0.0),
+    'sconfitta_gomu': ('sconfitta.jpg', 0.0, (30, 95, 930, 995)),
+    'sconfitta_peachu': ('sconfitta.jpg', 0.0, (30, 95, 930, 995), True),
 }
 
+LINE = np.array([70., 35., 18.])        # il contorno dei gatti in sconfitta.jpg
+GREY = np.array([192., 181., 175.])     # il pelo grigio
+WHITE = np.array([254., 254., 254.])    # il pelo bianco
 
-def cut_photo(name, margin, box=None):
+
+def repaint(a, old, new, where, gamma=1.0):
+    """Ridipinge il pelo dal colore old al colore new, solo dentro where.
+
+    Ogni pixel del pelo sta sulla linea fra il contorno e il colore del pelo
+    (in mezzo ci sono i bordi sfumati e le ombre): si misura a che punto della
+    linea sta e lo si rimette allo stesso punto della linea verso il colore
+    nuovo. I pixel lontani dalla linea (guance, acqua, idrante, fondo) non si
+    toccano. gamma sotto 1 schiarisce le ombre, che sul bianco sarebbero cupe."""
+    d = old - LINE
+    t = np.clip(((a - LINE) @ d) / (d @ d), 0, 1.15)
+    dist = np.linalg.norm(a - (LINE + t[..., None] * d), axis=2)
+    w = np.clip(1 - (dist - 12) / 14, 0, 1) * where
+    target = LINE + (np.clip(t, 0, 1) ** gamma)[..., None] * (new - LINE)
+    return a + w[..., None] * (target - a)
+
+
+def swap_cats(im):
+    """sconfitta.jpg col gatto bianco al posto del grigio e viceversa."""
+    a = np.asarray(im, float)
+    h, w = a.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    x, y = x * 1000.0 / w, y * 1000.0 / h
+    top = ((x < 430) & (y < 390)) | ((x < 390) & (y < 493))      # il gatto con l'idrante; tutto il resto e' quello bagnato
+    out = repaint(a, GREY, WHITE, ~top, 0.6)
+    out = out + top[..., None] * (repaint(a, WHITE, GREY, top) - a)
+    return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
+def cut_photo(name, margin, box=None, swap=False):
     im = Image.open(os.path.join(ROOT, 'assets', 'src', name)).convert('RGB')
+    if swap:
+        im = swap_cats(im)
     if box:
         im = im.crop(tuple(int(v * (im.width if i % 2 == 0 else im.height) / 1000) for i, v in enumerate(box)))
     side = max(im.size)
