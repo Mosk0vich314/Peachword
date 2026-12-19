@@ -96,8 +96,35 @@ def flatten(im, card):
     return out.convert('RGBA')
 
 
+INK = (62, 22, 20)      # il marrone scuro dei contorni
+
+
+def ramp(a, b):
+    """Tabella per point(): 0 fino ad a, 255 da b in poi (anche con a > b, a scendere)."""
+    return lambda v: int(255 * min(1.0, max(0.0, (v - a) / (b - a))))
+
+
+def ink(card):
+    """Maschera dei contorni scuri, alla scala ingrandita.
+
+    Sulle carte i contorni sono larghi un pixel o due e la compressione li ha
+    resi a tratti grigi e a tratti interrotti: ingranditi, tremolano. Qui si
+    cercano i tratti sottili piu' scuri di cio' che hanno attorno (chiusura
+    meno immagine), piu' le zone proprio nere come gli occhi; la maschera si
+    ingrandisce, si sfuma e si taglia a soglia, cosi' il tratto esce liscio e
+    di spessore costante, e lo si ripassa a colore pieno."""
+    grey = Image.open(os.path.join(SRC, card + '.png')).convert('L')
+    closed = grey.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7))
+    thin = ImageChops.subtract(closed, grey).point(ramp(25, 70))
+    thin = ImageChops.multiply(thin, grey.point(ramp(170, 120)))     # solo dove e' scuro davvero: non le pieghe chiare
+    m = ImageChops.lighter(thin, grey.point(ramp(80, 40)))
+    m = m.resize((grey.width * K, grey.height * K), Image.BICUBIC).filter(ImageFilter.GaussianBlur(K * 0.55))
+    return m.point(ramp(70, 150)).filter(ImageFilter.GaussianBlur(K * 0.2))
+
+
 def cut(card, cx, cy, r):
     im = flatten(Image.open(os.path.join(SRC, card + '.png')).convert('RGBA'), card)
+    im.paste(INK + (255,), (0, 0), ink(card))
     im = im.crop(((cx - r) * K, (cy - r) * K, (cx + r) * K, (cy + r) * K)).resize((SIZE, SIZE), Image.LANCZOS)
     mask = Image.new('L', (SIZE * 4, SIZE * 4), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, SIZE * 4 - 1, SIZE * 4 - 1), fill=255)
